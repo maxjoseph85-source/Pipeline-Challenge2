@@ -16,7 +16,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh "docker build -t ${ECR_REPO}:${IMAGE_TAG} ./hello-world-app"
+                sh "docker build -t ${ECR_REPO}:${IMAGE_TAG} ."
             }
         }
 
@@ -68,7 +68,7 @@ pipeline {
             echo "Pipeline succeeded! Image ${ECR_REPO}:${IMAGE_TAG} deployed to EKS."
         }
         failure {
-            echo "Pipeline failed at stage. Check logs above."
+            echo "Pipeline failed. Check logs above."
         }
     }
 }
